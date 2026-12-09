@@ -20,7 +20,7 @@ dependencies:
   logger: ^2.6.2 #日志
   intl: ^0.20.2 #国际化
   qr_flutter: ^4.1.0 #二维码生成
-  dynamic_color: ^1.8.1 #动态颜色
+  dynamic_color: 1.8.1 # 锁定 1.8.1：1.9.0 用 Kotlin 2.3.20 编译（元数据 2.3.0，Kotlin 2.1.0 读不了），且其 android/build.gradle.kts 用了 kotlin{} 却没应用 Kotlin 插件，在 Kotlin 2.3.0 下脚本编译失败；1.8.1 用 Kotlin 1.5.30 编译、老式脚本，两头都兼容 #动态颜色
   path: any
   collection: any
   udp: ^5.0.3 #UDP
