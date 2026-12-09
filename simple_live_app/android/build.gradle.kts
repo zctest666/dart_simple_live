@@ -1,3 +1,12 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
+
+// 只为让本脚本能引用 Kotlin DSL 类型（下面的 subprojects 配置要用），不实际应用到根项目；
+// 版本与 settings.gradle.kts 里声明的 Kotlin 2.1.0 一致。
+plugins {
+    id("org.jetbrains.kotlin.android") version "2.1.0" apply false
+}
+
 allprojects {
     repositories {
         google()
@@ -26,6 +35,12 @@ subprojects {
 subprojects {
     if (project.name == "auto_orientation_v2") {
         apply(plugin = "org.jetbrains.kotlin.android")
+        // 插件默认 Java 目标 1.8，Kotlin 2.x 默认跟 JDK 走到 17，两边不一致报 Inconsistent JVM-target；把 Kotlin 也定到 1.8
+        extensions.configure<KotlinAndroidProjectExtension> {
+            compilerOptions {
+                jvmTarget.set(JvmTarget.JVM_1_8)
+            }
+        }
     }
 }
 
